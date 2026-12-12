@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bay Rock Cafe, Raouche (design concept)</title>
+<meta name="description" content="Unofficial design concept for Bay Rock Cafe, a restaurant facing the Pigeon Rocks in Raouche, Beirut.">
+<meta name="theme-color" content="#0a2f3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a2f3d'/%3E%3Cpath fill='%23bdd63a' fill-rule='evenodd' d='M5 25 7 12q1-5 8-5 6 0 7 5l2 13zM12 25q-1-9 3-9 4 0 4 9z'/%3E%3Cpath fill='%23bdd63a' d='m25 25 1-10q1-2 2 0l1 10z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@600&family=Lalezar&family=Almarai:wght@400;700;800&family=Sansita:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0a2f3d; --deeper:#06222d; --mist:#e4eff1; --mist-2:#cfe1e5; --ink:#0b2a36; --ink-2:#3c5a65;
+  --lime:#bdd63a; --white:#f7fbfb;
+  --display:"Sansita","Trebuchet MS",sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,5rem); --r:6px;
+  /* light of the hour, updated by the script */
+  --skyA:#1d4a68; --skyB:#ff9a52; --seaA:#b8705a; --seaB:#143f57; --rock:#7a5a4a; --shade:#4b3738; --scrub:#3c4327;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:3rem;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 var(--body);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--display);line-height:1.02;text-wrap:balance;letter-spacing:-.015em}
+::selection{background:var(--lime);color:var(--deeper)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:3px}
+.on-lime :focus-visible,.menu :focus-visible{outline-color:var(--deep)}
+.skip{position:absolute;top:0;inset-inline-start:1rem;transform:translateY(-200%)}.skip:focus{transform:translateY(1rem);z-index:30;background:var(--lime);color:var(--deeper);padding:.6rem 1rem}
+
+.concept{background:var(--lime);color:var(--deeper);font-size:1rem;font-weight:600;line-height:1.4;text-align:center;padding:.65rem 1rem}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.75rem;padding:.35rem var(--pad);background:var(--deep);color:var(--white)}
+.sign{display:flex;align-items:baseline;gap:.6rem;margin-inline-end:auto;text-decoration:none;font:italic 800 1.6rem/1 var(--display);white-space:nowrap}
+.sign span{font:600 1.15rem/1 "Reem Kufi",sans-serif;color:var(--lime)}
+.top nav{display:none;gap:1.75rem}
+.top nav a{text-decoration:none;font-weight:500;padding:.4rem 0}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:.65rem 1.25rem;border-radius:var(--r);font-weight:700;text-decoration:none;background:var(--lime);color:var(--deeper);transition:background .2s}
+.btn:hover{background:#d2e95a}.btn:active{background:#a9c22c}
+.btn.line{background:rgba(6,34,45,.55);color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(247,251,251,.75)}
+.btn.line:hover{background:var(--deeper)}
+.btn.dark{background:var(--deep);color:var(--white)}.btn.dark:hover{background:#124557}
+.btn svg{width:1.15rem;height:1.15rem;flex:none}
+.top .btn{min-height:2.75rem;padding:.4rem 1rem}
+
+/* hero */
+.hero{display:flex;flex-direction:column;min-height:calc(100svh - 10rem);background:var(--deeper);color:var(--white)}
+.view{--hz:80%;position:relative;flex:1;min-height:26.25rem;overflow:hidden;background:linear-gradient(var(--skyA) 0 42%,var(--skyB) var(--hz))}
+.scene{position:absolute;bottom:0;left:50%;height:54%;width:auto;max-width:none;aspect-ratio:3/2;overflow:visible;transform:translateX(-63%)}
+.say{position:relative;z-index:2;padding:clamp(1.4rem,5vw,4.5rem) var(--pad)}
+.say h1{font-weight:800;font-style:italic;font-size:clamp(3rem,13.5vw,6rem);line-height:.92;max-width:7em}
+.say p{margin:1.1rem 0 1.4rem;max-width:26rem;font-size:1.125rem;line-height:1.45;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem}
+
+.hours-bar{padding:.8rem var(--pad) .6rem;display:grid;gap:.2rem 2.5rem;align-items:center}
+.status{font-weight:700}
+.status i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--lime);margin-inline-end:.5rem}
+.status.shut i{background:none;box-shadow:inset 0 0 0 2px #f0a57c}
+.dial{display:grid;gap:.1rem}
+.dial .read{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;font-variant-numeric:tabular-nums}
+.dial label{color:#c9dde3}
+.sun-btn{font:600 .95rem var(--body);color:var(--lime);background:none;border:0;padding:.65rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-align:start;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.75rem;background:none;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track,#3d8fa0)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track,#3d8fa0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--white);border:7px solid var(--lime);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--white);border:7px solid var(--lime);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+
+/* menu */
+.menu{padding:clamp(3.5rem,9vw,7rem) var(--pad)}
+.menu-head{display:grid;gap:1.25rem;margin-bottom:1.25rem}.menu-head p{margin-top:.6rem}
+h2{font-size:clamp(2.4rem,7.5vw,4.5rem);font-weight:800}
+.menu-head p{max-width:34rem;color:var(--ink-2)}
+.find{display:grid;gap:.35rem}
+.find label{font-weight:600}
+.find input{font:500 1.0625rem var(--body);color:var(--ink);background:#f7fbfb;border:1.5px solid #5f7f8a;border-radius:var(--r);min-height:3rem;padding:.5rem .9rem;width:100%;caret-color:var(--deep)}
+.tabs{display:flex;gap:.25rem 1.6rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #9dbcc4}
+.tabs button{font:italic 700 1.5rem/1.1 var(--display);color:var(--ink-2);background:none;border:0;border-bottom:4px solid transparent;padding:.7rem 0 .55rem;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.cats{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem var(--pad);margin:0 calc(var(--pad)*-1);scrollbar-width:none}
+.cats::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.cats button{font:600 1rem var(--body);color:var(--ink);background:var(--mist-2);border:0;border-radius:var(--r);min-height:2.75rem;padding:.4rem .95rem;cursor:pointer;white-space:nowrap}
+.cats button:hover{background:#b9d2d8}
+.cats [aria-pressed=true],.cats [aria-pressed=true]:hover{background:var(--deep);color:var(--white)}
+.pick{position:sticky;top:3.4rem;z-index:10;background:var(--mist);margin:0 calc(var(--pad)*-1) 1rem;padding:0 var(--pad)}
+.pick.off{opacity:.45}
+.dishes h3{font-size:2rem;font-style:italic;font-weight:700;margin:1.25rem 0 .3rem}
+.dishes h3:first-child{margin-top:.5rem}
+.dish{display:grid;grid-template-columns:1fr auto;gap:0 1.5rem;padding:.8rem 0;border-bottom:1px solid #b3ccd2;break-inside:avoid}
+.dish dt{font-weight:700;font-size:1.125rem;line-height:1.35}
+.dish .p{font-weight:600;font-variant-numeric:tabular-nums;text-align:end}
+.dish .d{grid-column:1/-1;color:var(--ink-2);line-height:1.45;max-width:30rem}
+.dish .sizes{display:flex;flex-wrap:wrap;gap:0 1.25rem;max-width:none}
+.dish .sizes b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.none{padding:1.5rem 0;max-width:34rem}
+
+/* photos */
+.plates{background:var(--deep);color:var(--white);padding:clamp(3.5rem,9vw,7rem) 0}
+.plates>div{padding:0 var(--pad);margin-bottom:2rem;display:grid;gap:1rem}
+.plates>div p{max-width:34rem;color:#c9dde3}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,25rem);gap:.75rem;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 1rem;scroll-padding:var(--pad);list-style:none;scrollbar-color:var(--lime) #154656;scrollbar-width:thin}
+.strip li{scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);background:#154656;color:#c9dde3}
+.strip span{display:block;margin-top:.6rem;font-weight:600}
+
+/* story */
+.story{display:grid;background:#12576b;color:var(--white)}
+.story img{width:100%;height:100%;min-height:16rem;max-height:36rem;object-fit:cover;background:#154656}
+.story div{padding:clamp(2.5rem,7vw,6rem) var(--pad);align-self:center;display:grid;gap:1.25rem}
+.story p{max-width:34rem;font-size:1.125rem}
+
+/* visit */
+.visit{background:var(--lime);color:var(--deeper);padding:clamp(3.5rem,9vw,7rem) var(--pad);display:grid;gap:2.5rem clamp(2.5rem,8vw,8rem)}
+.visit h2{font-style:italic;font-size:clamp(2.8rem,9.5vw,6rem);line-height:.94;margin-bottom:1.5rem}
+.visit address{font-style:normal;font-size:1.125rem;margin-bottom:1.5rem}
+.visit table{width:100%;border-collapse:collapse;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.visit caption{text-align:start;font:700 italic 1.75rem/1.1 var(--display);padding-bottom:.7rem}
+.visit th,.visit td{padding:.62rem 0;border-top:1px solid rgba(6,34,45,.35);text-align:start;font-weight:500}
+.visit td{text-align:end}
+.visit tr.today th,.visit tr.today td{font-weight:800;border-top:3px solid var(--deeper)}
+.reach{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1.25rem}
+.reach a{padding:.6rem 0;font-weight:600;overflow-wrap:anywhere}
+
+footer{background:var(--deeper);color:#c9dde3;padding:2rem var(--pad) 6.5rem;font-size:.9375rem}
+footer p{max-width:44rem}
+
+/* phone action bar */
+.bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--deeper);color:var(--white);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(0,0,0,.22)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;text-decoration:none;font-weight:600}
+.bar a:first-child{background:var(--lime);color:var(--deeper);font-weight:700}
+.bar svg{width:1.15rem;height:1.15rem}
+.top .btn{display:none}
+
+@media (min-width:760px){
+  html{scroll-padding-top:4rem}.top{padding-block:.7rem;white-space:nowrap}.top .btn{display:inline-flex}.bar{display:none}footer{padding-bottom:2rem}
+  .menu-head{grid-template-columns:1fr minmax(18rem,24rem);align-items:end}.menu-head h2{margin-bottom:.8rem}
+  .dishes dl{columns:2;column-gap:clamp(2.5rem,7vw,7rem)}.cats{flex-wrap:wrap}.pick{top:4.1rem}
+  .story{grid-template-columns:1fr 1fr}
+  .visit{grid-template-columns:1.25fr 1fr;align-items:start}
+  .hours-bar{grid-template-columns:auto 1fr auto}
+  .hero{min-height:calc(100svh - 6.2rem)}.hours-bar{padding-block:1rem 1.25rem}.say p{margin-top:1.6rem}
+  .view{--hz:67%;min-height:34rem}
+  .scene{height:88%;left:auto;right:0;transform:translateX(4%)}
+  .say h1{font-size:clamp(4rem,7.6vw,6rem)}
+}
+@media (min-width:760px) and (max-width:1100px){.scene{height:62%;transform:translateX(6%)}.view{--hz:76%}}
+@media (min-width:940px){.top nav{display:flex}}
+/* language switch and Arabic */
+.lang{font:700 1rem var(--body);color:var(--white);background:none;border:0;box-shadow:inset 0 0 0 1.5px rgba(247,251,251,.45);border-radius:var(--r);min-height:2.75rem;padding:.3rem .9rem;cursor:pointer}
+.lang:hover{box-shadow:inset 0 0 0 1.5px var(--lime)}
+html[lang=en] .lang{font-family:"Almarai",var(--body)}
+html[lang=ar]{--display:"Lalezar","Almarai",sans-serif;--body:"Almarai","Geeza Pro",Tahoma,sans-serif;font-synthesis:none}
+html[lang=ar] body{line-height:1.75}
+html[lang=ar] :is(h1,h2,h3,caption,.sign){font-style:normal;font-weight:400;letter-spacing:0;line-height:1.2}
+html[lang=ar] .say h1{line-height:1.08;font-size:clamp(3.1rem,14.5vw,6rem)}
+html[lang=ar] .visit h2{line-height:1.12}
+html[lang=ar] .sign{font-size:1.9rem}
+html[lang=ar] .sign span{font:italic 800 1.15rem/1 "Sansita",sans-serif}
+html[lang=ar] bdi{font-family:"Hanken Grotesk",sans-serif}
+html[lang=ar] .tabs button{font-style:normal;font-weight:400;line-height:1.3}
+html[lang=ar] .menu-head h2{margin-bottom:.3rem}
+@media (max-width:420px){.tabs{justify-content:space-between;column-gap:.6rem}.tabs button{font-size:clamp(1.1rem,5.6vw,1.3rem)}}
+html[lang=ar] .lang{font-family:"Hanken Grotesk",sans-serif}
+@media (min-width:760px){html[lang=ar] .scene{right:auto;left:0;transform:translateX(-34%)}html[lang=ar] .say h1{font-size:clamp(4rem,8vw,6.5rem)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu" data-i="skip">Skip to the menu</a>
+<p class="concept" data-i="concept">Unofficial design concept. Not made by or affiliated with Bay Rock Cafe.</p>
+
+<header class="top" id="top">
+  <a class="sign" href="#top" id="sign"></a>
+  <nav aria-label="Main"><a href="#menu" data-i="nMenu">Menu</a><a href="#plates" data-i="nPhotos">Photos</a><a href="#visit" data-i="nVisit">Hours and location</a></nav>
+  <a class="btn" href="tel:+96121796700"><svg aria-hidden="true"><use href="#i-call"/></svg><span data-i="call">Call to reserve</span></a>
+  <button class="lang" id="lang" type="button"></button>
+</header>
+
+<main>
+<section class="hero" aria-label="Welcome">
+  <div class="view">
+    <div class="say">
+      <h1 data-i="h1">Eat facing the rocks.</h1>
+      <p data-i="lead">Breakfast, grills, pizza and Italian ice cream, looking out at Raouche since 1995.</p>
+      <div class="acts"><a class="btn" href="#menu" data-i="see">See the menu</a><a class="btn line" href="#visit" data-i="find">Find us</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 1200 800" role="img" aria-label="Illustration of the Pigeon Rocks rising from the sea, seen from a cafe table">
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--seaA)"/><stop offset=".75" style="stop-color:var(--seaB)"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+        <clipPath id="big"><path clip-rule="evenodd" d="M508 590C518 562 530 540 524 506c-5-34 14-56 10-96-3-38 13-60 10-98-1-32 14-52 32-66 20-15 42-12 66-24 28-12 58-6 86 0 30 7 60 4 77 24 16 18 12 46 19 74 7 30-3 58 6 90 8 34 2 60 12 95 8 30 10 58 20 85ZM636 590c-2-42-5-76 6-110 8-27 28-42 46-36 23 8 31 34 33 65 2 30 8 54 12 75Z"/></clipPath>
+        <clipPath id="small"><path d="M898 590c6-30 16-52 14-88-1-34 12-54 12-92 0-32 8-62 24-82 14-16 34-12 44 6 12 24 8 50 15 80 6 30 2 56 11 88 7 32 8 60 20 88Z"/></clipPath>
+      </defs>
+      <g id="stars" fill="#fff" opacity="0"><circle cx="420" cy="90" r="2"/><circle cx="560" cy="40" r="1.6"/><circle cx="690" cy="120" r="2.2"/><circle cx="790" cy="50" r="1.5"/><circle cx="880" cy="170" r="2"/><circle cx="1030" cy="60" r="1.8"/><circle cx="1150" cy="230" r="2.2"/><circle cx="470" cy="260" r="1.5"/><circle cx="1080" cy="300" r="1.5"/><circle cx="860" cy="280" r="1.4"/></g>
+      <path id="moon" fill="#f3f1dc" opacity="0" d="M1010 130a42 42 0 1 0 46 58 36 36 0 0 1-46-58Z"/>
+      <g id="sun"><circle r="190" fill="url(#halo)"/><circle r="44" fill="#fff0c4"/></g>
+      <rect x="-2400" y="500" width="6000" height="420" fill="url(#sea)"/>
+      <g id="glint" fill="#ffe3a6"><rect x="-46" y="506" width="92" height="4" rx="2"/><rect x="-30" y="520" width="74" height="4" rx="2"/><rect x="-60" y="536" width="96" height="5" rx="2.5"/><rect x="-24" y="555" width="80" height="5" rx="2.5"/><rect x="-70" y="577" width="112" height="6" rx="3"/><rect x="-30" y="602" width="96" height="6" rx="3"/><rect x="-62" y="630" width="84" height="7" rx="3.5"/><rect x="-18" y="660" width="70" height="7" rx="3.5"/></g>
+      <g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"><path d="M60 548q40-9 82 0t84 0M300 610q46-10 92 0t92 0M1060 640q40-9 80 0t82 0M120 690q50-11 100 0t100 0M700 690q44-10 90 0t92 0M-260 590q50-11 100 0t100 0M1240 560q40-9 80 0t80 0"/></g>
+      <!-- big rock -->
+      <g clip-path="url(#big)">
+        <rect x="490" y="190" width="400" height="420" style="fill:var(--rock)"/>
+        <path style="fill:var(--shade)" d="M490 190h92c-12 40 14 62 2 104-10 38 18 60 6 102-11 40 20 62 8 106-8 34 14 58 10 108H490ZM716 460c24 20 34 60 40 150h-34c0-60-8-110-30-146ZM770 230c-14 44 12 70 2 112-8 36 18 64 10 104-6 34 16 70 14 164h24c4-70-10-104-4-150 5-40-18-66-12-106 6-44-14-74-10-124Z"/>
+        <g fill="none" style="stroke:var(--shade)" stroke-width="3.5" stroke-opacity=".65" stroke-linecap="round"><path d="M560 300q60 14 118 2t150 8M550 352q50-10 104 4t176-4M598 402q52 12 100-2t120 6M600 442q20-6 36 2M736 452q40 10 84-2M744 512q30-8 92 4M590 520q22 6 38 0M752 560q40 8 100-2"/><path d="M650 250q-8 40 4 92M706 300q10 44-4 86M748 360q-8 30 4 66"/></g>
+        <path style="fill:var(--scrub)" d="M530 190h310v84c-16-14-24 4-40-12-14-13-30 8-48-6-16-12-34 10-54-4-20-12-36 12-56 2-22-8-34 14-54 8-18-4-26 16-58 18Z"/>
+      </g>
+      <!-- small rock -->
+      <g clip-path="url(#small)">
+        <rect x="880" y="300" width="180" height="310" style="fill:var(--rock)"/>
+        <path style="fill:var(--shade)" d="M880 300h66c-10 44 10 70 0 116-8 40 12 70 4 114-4 30 6 50 2 80h-72Z"/>
+        <g fill="none" style="stroke:var(--shade)" stroke-width="3" stroke-opacity=".65" stroke-linecap="round"><path d="M956 392q24 8 50-2M954 446q30-8 60 4M962 506q28 8 60-2M958 556q34-6 72 4"/></g>
+        <path style="fill:var(--scrub)" d="M910 300h110v62c-12-10-20 4-34-6-14-8-26 10-40 2-14-6-22 10-36 12Z"/>
+      </g>
+      <g fill="none" stroke="#f4fbfb" stroke-linecap="round" stroke-width="6" stroke-opacity=".7"><path d="M496 592q36-9 70 1t72 0M724 595q40-9 74 0t76-3M888 592q36-9 72 1t84-2"/><path stroke-width="3.5" stroke-opacity=".4" d="M476 610q50-9 96 1t110-2M760 613q60-9 110 0t190-5"/></g>
+      <!-- boat heading for the arch -->
+      <g id="boat" transform="translate(420 622)"><path fill="#f7fbfb" d="M-40 0h82l-13 18h-56Z"/><path fill="#0a2f3d" d="M-37 4h75l-2 4h-69Z"/><circle cx="-12" cy="-11" r="6" fill="#0a2f3d"/><path fill="#bdd63a" d="M-20 0q0-9 8-9t8 9Z"/><circle cx="12" cy="-11" r="6" fill="#0a2f3d"/><path fill="#f0a57c" d="M4 0q0-9 8-9t8 9Z"/></g>
+      <!-- the table you are sitting at -->
+      <g fill="#06222d"><rect x="-2400" y="776" width="6000" height="60"/><path d="M612 776v-5h26c-18-7-27-22-28-46h92c0 5 0 8-1 12h8c20 0 20 30-2 30h-18c-4 4-8 5-10 4h29v5Zm86-30c-2 5-4 10-6 13h10c10 0 10-13 0-13Z"/><path d="M866 776v-5c12-1 20-4 21-10v-17c-24-4-34-20-36-46h86c-2 26-12 42-36 46v17c1 6 9 9 21 10v5Z"/><circle cx="874" cy="690" r="19"/><circle cx="908" cy="688" r="20"/><circle cx="892" cy="670" r="18"/></g>
+      <path id="steam" fill="none" stroke="#f7fbfb" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" d="M640 712q-10-13 0-26t0-26M668 712q-10-13 0-26t0-26"/>
+    </svg>
+  </div>
+  <div class="hours-bar">
+    <p class="status" id="status"><i></i><span>Open every day from 7 AM</span></p>
+    <div class="dial">
+      <div class="read"><label for="hour" data-i="drag">Drag to change the hour</label><output id="read" for="hour">Sunset</output></div>
+      <input id="hour" dir="ltr" type="range" min="7" max="28" step="0.05" value="16.5">
+    </div>
+    <button class="sun-btn" id="sunbtn" type="button">See it at sunset</button>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <div><h2 data-i="menuH">The menu</h2>
+    <p data-i="menuP">Pick a section or search for a dish. Prices are in US dollars.</p></div>
+    <div class="find"><label for="q" data-i="findL">Search the menu</label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
+  </div>
+  <div class="pick" id="pick">
+    <div class="tabs" id="tabs"></div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="dishes" id="dishes" aria-live="polite"></div>
+</section>
+
+<section class="plates" id="plates">
+  <div><h2 data-i="platesH">From the kitchen</h2><p data-i="platesP">Grills, burgers and manakish, then something sweet.</p></div>
+  <ul class="strip" id="strip" tabindex="0" aria-label="Photos of dishes, scroll sideways"></ul>
+</section>
+
+<section class="story">
+  <img src="https://bayrockcafe.com/img/about.jpg" alt="The lit Bay Rock sign against a blue evening sky" loading="lazy">
+  <div><h2 data-i="storyH">Here since 1995</h2>
+  <p data-i="story1">Bay Rock opened in 1995, overlooking the Pigeon Rocks, and became a family favourite for its food and its view.</p>
+  <p data-i="story2">The kitchen cooks traditional Arabic dishes alongside an international menu of steaks and fresh salads. People also come for the plat du jour, the cakes and the Italian ice cream.</p></div>
+</section>
+
+<section class="visit on-lime" id="visit">
+  <div>
+    <h2 data-i="visitH">Open until 4&nbsp;AM, Friday to Sunday.</h2>
+    <address data-i="addr">General de Gaulle, Raouche<br>Beirut, Lebanon</address>
+    <div class="acts"><a class="btn dark" href="tel:+96121796700"><svg aria-hidden="true"><use href="#i-call"/></svg><bdi dir="ltr">+961 21 796 700</bdi></a><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Bay+Rock+Cafe+Raouche+Beirut" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i="dir">Get directions</span></a></div>
+    <div class="reach"><a href="mailto:info@bayrockcafe.com">info@bayrockcafe.com</a><a href="https://www.instagram.com/bayrockbeirut/" target="_blank" rel="noopener" data-i="ig">Instagram</a><a href="https://www.facebook.com/bayrockbeirut/" target="_blank" rel="noopener" data-i="fb">Facebook</a></div>
+  </div>
+  <table><caption data-i="hoursH">Opening hours</caption><tbody id="week"></tbody></table>
+</section>
+</main>
+
+<footer><p data-i="foot">This page is an unofficial design concept. The menu comes from the cafe's Omega menu. Hours, contact details and photos come from its current website, bayrockcafe.com. They belong to Bay Rock Cafe.</p></footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+96121796700"><svg aria-hidden="true"><use href="#i-call"/></svg><span data-i="bCall">Call</span></a>
+  <a href="#menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span data-i="bMenu">Menu</span></a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Bay+Rock+Cafe+Raouche+Beirut" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i="bMap">Map</span></a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5s1-6 3-6Z"/></symbol>
+</defs></svg>
+
+<script>
+// ---------- content ----------
+// [English, Arabic, price in USD or [size, price] list, description, Arabic description]. Source: menu.omegasoftware.ca/bayrock, 12 December 2026
+const MENU = [
+["food","Food","الطعام",[["breakfast","Breakfast","الفطور",[["Breakfast formula","فورمول الفطور",30],["Labneh","لبنة",5,"Served with vegetables","تُقدَّم مع الخضار"],["Mixed cheese plate","صحن أجبان مشكّلة",12,"Halloumi, kashkaval and white cheese","حلوم وقشقوان وجبنة بيضاء"],["Butter, jam and toast","زبدة ومربّى وتوست",7],["Fried eggs, 3 pieces","بيض عيون، 3 حبّات",7],["Cheese omelette","أومليت بالجبنة",9],["Mexican omelette","أومليت مكسيكية",11.5,"Served with vegetables","تُقدَّم مع الخضار"],["Beef omelette","أومليت باللحمة",18],["Foul","فول",8],["Balila","بليلة",8],["Chickpea fatteh with yogurt","فتّة حمّص باللبن",8],["Meat fatteh","فتّة باللحمة",15],["Msabaha with tahini and garlic","مسبّحة بالطحينة والثوم",8.5],["Grilled halloumi","حلوم مشوي",9],["Pickles","كبيس",2.25],["Olives","زيتون",2.25],["Omelette","أومليت",7],["Fried eggs with meat","بيض باللحمة",18],["Toast","توست",1.25],["Sfiha, a dozen","صفيحة، دزينة",10],["Lahm bi ajin","لحم بعجين",10]]],["saj","Saj","الصاج",[["Zaatar","زعتر",5],["Cheese","جبنة",7],["Cocktail saj","كوكتيل صاج",7,"Cheese and thyme","جبنة وزعتر"],["Labneh","لبنة",5],["Keshek","كشك",6.5,"Sun-dried yogurt with spices","لبن مجفّف في الشمس مع البهارات"],["Turkey and cheese","حبش وجبنة",9.5],["Soujouk and cheese","سجق وجبنة",11],["Chicken and cheese","دجاج وجبنة",9.5],["Mortadella and cheese","مرتديلا وجبنة",9.5],["Halloumi","حلوم",8],["Cheese and rocca","جبنة وروكا",7.5],["Saj bread","خبز صاج",0.75],["Cheese and sausage","جبنة ونقانق",11],["Zaatar with pistachios","زعتر بالفستق",6.5],["Kashkaval","قشقوان",9],["Mhammara with cheese","محمّرة بالجبنة",6.25],["Mashrouha with zaatar and pistachios","مشروحة زعتر وفستق",7]]],["coldmezza","Cold mezza","مازة باردة",[["Hommos","حمّص",5.5],["Hommos Beiruti","حمّص بيروتي",6],["Moutabbal","متبّل",6.5],["Grilled eggplant","باذنجان مشوي",6],["Labneh","لبنة",4.5],["Labneh with garlic","لبنة بالثوم",6],["Tes'ieh","تسقية",8.5],["Local cheese with thyme","جبنة بلدية بالزعتر",7.5],["Rocca or thyme","روكا أو زعتر",5.5],["Green beans","فاصوليا خضراء",5],["Moussaka","مسقّعة",3.9],["Kebbeh nayeh","كبّة نيّة",13],["Habra nayeh","هبرة نيّة",13],["Tajen","طاجن",5.5],["Batrakh","بطارخ",16.6],["Smoked salmon","سلمون مدخّن",19.5],["Tabbouleh","تبّولة",6],["Fattoush","فتّوش",6],["Grape leaves","ورق عنب",5.5],["Dandelion (hindbeh)","هندباء",5.5],["Mouhammara","محمّرة",5.5],["Shanklish","شنكليش",7],["Grilled eggplant with yogurt and garlic","باذنجان مشوي باللبن والثوم",6],["Fresh vegetable plate, per person","صحن خضار طازجة، للشخص",3.25],["Frakeh","فراكة",13],["Beetroot","شمندر",7.5],["Loubieh bi zeit","لوبية بزيت",5.5],["Artichoke hearts","قلوب أرضي شوكي",5.5]]],["hotmezza","Hot mezza","مازة ساخنة",[["French fries","بطاطا مقلية",5],["Spicy potatoes","بطاطا حرّة",5.75],["Nachos with cheese, for 2","ناتشوز بالجبنة، لشخصين",8.5],["Mozzarella sticks, 4 pieces","أصابع موزاريلا، 4 قطع",6.5],["Fried meat cubes","مكعّبات لحمة مقلية",19.5],["Hommos with meat","حمّص باللحمة",14.5],["Cheese rolls, 4 pieces","رقاقات جبنة، 4 قطع",5.5],["Kebbeh, 4 pieces","كبّة، 4 قطع",7.75],["Spinach fatayer, 4 pieces","فطاير سبانخ، 4 قطع",4],["Meat rolls, 4 pieces","رقاقات لحمة، 4 قطع",5.5],["Mixed pastries, 2 of each","معجّنات مشكّلة، قطعتان من كل نوع",8.5],["Chicken liver","سودة دجاج",7.5],["Birds, half a dozen","عصافير، نصف دزينة",20],["Soujouk","سجق",10],["Sausages","نقانق",10],["Fried wings provençal","جوانح مقلية بروفنسال",13.5],["Appetizers combo","كومبو مقبلات",16.5],["Shrimp rolls, 2 pieces","رولات قريدس، قطعتان",9.5],["Potato wedges","بطاطا ودجز",5.5],["Hommos with pine nuts","حمّص بالصنوبر",8]]],["soup","Soups","الشوربة",[["Lentil soup","شوربة عدس",6],["Onion soup","شوربة بصل",7],["Cream soup","شوربة كريما",9.5],["Vegetable soup","شوربة خضار",6.25],["Salmon soup","شوربة سلمون",11.25]]],["salads","Salads","السلطات",[["Crab salad","سلطة سلطعون",18.5],["Salmon salad","سلطة سلمون",23],["Pasta salad","سلطة معكرونة",9.45],["Panaché salad","سلطة باناشيه",11.25],["Season salad","سلطة الموسم",6],["Tuna or chicken salad","سلطة تونا أو دجاج",14.5],["Rocca salad","سلطة روكا",10.5],["Greek salad","سلطة يونانية",9],["Green salad","سلطة خضراء",6],["Shrimp salad","سلطة قريدس",25],["Caesar salad","سلطة سيزر",11.5],["Caesar salad with chicken breast","سلطة سيزر مع صدر دجاج",16.5],["Kale salad","سلطة كايل",6]]],["grills","Grills","المشاوي",[["Chich taouk","شيش طاووق",18],["Meat cubes (choukaf)","لحمة شقف",21.5],["Kafta kebab","كباب كفتة",20],["Kafta khishkhash","كفتة خشخاش",22],["Kafta arayes","عرايس كفتة",20],["Kafta in tahini","كفتة بالطحينة",14],["Lamb ribs, 3 pieces","ريش غنم، 3 قطع",24],["Mixed grill with fries","مشاوي مشكّلة مع بطاطا مقلية",22],["BBQ jumbo shrimps","قريدس جامبو باربكيو",24],["Toshka arayes","عرايس توشكا",13.25],["BBQ whole boneless chicken","فروج مسحّب مشوي",26],["BBQ chicken wings","جوانح دجاج باربكيو",13.5],["Halloumi arayes","عرايس حلوم",9.5],["Baked potatoes","بطاطا مشوية بالفرن",4],["Lebanese mezza formula","فورمول مازة لبنانية",40]]],["mains","Platters","الأطباق الرئيسية",[["Grilled steak, 200 g","ستيك مشوي، 200 غ",21,"Beef striploin, baked potato or fries, vegetables","ستربلوين بقري، بطاطا مشوية أو مقلية، خضار"],["Pepper steak","ستيك بصلصة الفلفل",22.5,"Beef striploin, black pepper sauce, baked potato or fries, vegetables","ستربلوين بقري، صلصة الفلفل الأسود، بطاطا مشوية أو مقلية، خضار"],["Mushroom steak","ستيك بالفطر",22.5],["Tenderloin coeur de filet, 250 g","كور دو فيليه، 250 غ",26],["Chicken escalope","إسكالوب دجاج",22],["Beef escalope","إسكالوب لحم",22],["BBQ chicken breast","صدر دجاج باربكيو",22,"With baked potato and vegetables","مع بطاطا مشوية وخضار"],["Chicken shawarma","شاورما دجاج",19],["Chicken Bayrock","دجاج بايروك",23],["Chicken nuggets","ناغتس دجاج",10],["Meat shawarma","شاورما لحمة",19],["Crispy chicken","دجاج كريسبي",12],["Entrecôte de Paris","أنتركوت باريس",26.5]]],["burgers","Burgers and sandwiches","برغر وساندويش",[["Club sandwich","كلوب ساندويش",15.5],["Smoked salmon club sandwich","كلوب ساندويش سلمون مدخّن",20],["Hamburger","همبرغر",14.5],["Chicken burger","برغر دجاج",14.5],["Swiss mushroom burger","برغر سويسري بالفطر",17.5,"Fresh mushrooms, Swiss cheese and guacamole","فطر طازج، جبنة سويسرية وغواكامولي"],["Bayrock burger","برغر بايروك",14.5,"Veal, barbecue sauce, tomato, onion and guacamole","لحم عجل، صلصة باربكيو، بندورة، بصل وغواكامولي"],["Fish burger with fries","برغر سمك مع بطاطا مقلية",11]]],["seafood","Seafood","ثمار البحر",[["Grilled grouper fillet","فيليه لقّز مشوي",15.5],["Breaded grouper fillet","فيليه لقّز بانيه",15],["Fresh sardines","سردين طازج",10],["Fresh calamari provençal","كالاماري طازج بروفنسال",20],["Grilled salmon","سلمون مشوي",21.5],["Seafood combo","كومبو ثمار البحر",20.5],["Shrimp cocktail","كوكتيل قريدس",14],["Breaded shrimps","قريدس بانيه",20],["Grilled jumbo shrimps","قريدس جامبو مشوي",26],["Shrimps provençal","قريدس بروفنسال",20],["Breaded calamari","كالاماري بانيه",18],["Grilled shrimp and salmon","قريدس وسلمون مشوي",28],["Dynamite shrimps","قريدس ديناميت",18]]],["freshfish","Fresh fish","سمك طازج",[["Red mullet, per kilo","سلطان إبراهيم، الكيلو",85],["Grouper, per kilo","لقّز، الكيلو",95],["Red snapper, per kilo","سمك أحمر، الكيلو",70],["Barracuda, per kilo","مليفا، الكيلو",75],["Jumbo shrimps, per kilo","قريدس جامبو، الكيلو",87],["Salmon, per kilo","سلمون، الكيلو",53],["Extra jumbo shrimps, per kilo","قريدس إكسترا جامبو، الكيلو",98],["Ajaj","عجاج",65],["Sea bass, per kilo","قاروس، الكيلو",75]]],["pizza","Pizza","البيتزا",[["Margherita","مارغريتا",11,"Tomato sauce and cheese","صلصة بندورة وجبنة"],["Pepperoni","بيبروني",15.5,"Tomato sauce, cheese, pepperoni","صلصة بندورة، جبنة، بيبروني"],["Vegetarian","خضار",13,"Cheese, green pepper, onion, olives, artichoke, oregano, mushrooms","جبنة، فليفلة خضراء، بصل، زيتون، أرضي شوكي، أوريغانو، فطر"],["Primavera","بريمافيرا",10.75,"Tomato sauce, Parmesan, rocca, fresh tomato, olive oil","صلصة بندورة، بارميزان، روكا، بندورة طازجة، زيت زيتون"],["Salmon","سلمون",24],["Armenian","أرمنية",16,"Spicy sausage, extra cheese, tomato sauce","سجق حار، جبنة إضافية، صلصة بندورة"],["Pepperoni and mushroom","بيبروني وفطر",15.5],["Alfredo","ألفريدو",16.5],["Four cheese","أربع أجبان",14.5]]],["pasta","Pasta","الباستا",[["Shrimp pasta","باستا بالقريدس",25],["Spaghetti bolognese","سباغيتي بولونيز",16],["Penne arrabbiata","بيني أرابياتا",12.5],["Tagliatelle Alfredo","تالياتيلي ألفريدو",19.5]]],["daily","Plat du jour","الطبق اليومي",[["Plat du jour","الطبق اليومي",15],["Stuffed chicken","دجاج محشي",15],["Plain rice","رز سادة",4],["Stuffed lamb","خروف محشي",15],["Sayadieh, Fridays","صيادية، يوم الجمعة",15]]]]],
+["drinks","Drinks","المشروبات",[["hot","Hot drinks","مشروبات ساخنة",[["Espresso","إسبريسو",4.5],["Double espresso","دبل إسبريسو",5.5],["Espresso macchiato","إسبريسو ماكياتو",5.5],["Café Mochanes","كافيه موكانيس",5.5],["Café Gold","كافيه غولد",6.5],["Caramel royal macchiato","كراميل رويال ماكياتو",6.5],["White coffee","قهوة بيضا",3.5],["Ginger and honey","زنجبيل وعسل",6],["Cappuccino","كابتشينو",6.5],["Café latte","كافيه لاتيه",6],["Nescafé with Coffee-mate","نسكافيه مع كوفي ميت",5.5],["Turkish coffee","قهوة تركية",4.5],["Hot chocolate","شوكولا ساخنة",6],["Tea with milk","شاي بالحليب",5],["Green tea","شاي أخضر",4.5],["Cinnamon tea","شاي بالقرفة",4.5],["Tea","شاي",4.5],["Espresso affogato","إسبريسو أفوغاتو",5.5],["Milk","حليب",4],["Lemon and cumin","ليمون وكمون",5],["Hot matcha","ماتشا ساخنة",7.5]]],["juices","Fresh juices","عصائر طازجة",[["Carrot","جزر",6],["Apple","تفاح",6],["Grapefruit","كريفون",6],["Orange","برتقال",6],["Mango","مانغا",6],["Strawberry","فراولة",6],["Avocado","أفوكادو",9],["Banana and milk","موز وحليب",8],["Guava","جوافة",7],["Fruit cocktail","كوكتيل",6.5],["Cocktail with fruit pieces","كوكتيل شقف",10.5],["Jallab","جلّاب",7.5],["Mulberry mojito","موهيتو توت",7],["Lemonade","ليموناضة",6],["Apple and carrot","تفاح وجزر",6.5],["Orange and apple","برتقال وتفاح",6.5],["Carrot and orange","جزر وبرتقال",6.5],["Piña colada","بينا كولادا",8.5],["Pineapple","أناناس",7.5],["Pomegranate","رمّان",6],["Milkshake","ميلك شيك",8],["Detox juice","عصير ديتوكس",8.5],["Energy juice","عصير الطاقة",8],["Healthy juice","عصير صحّي",6.9],["Kiwi lemonade","ليموناضة بالكيوي",7.5],["Turmeric","كركم",4.5],["Fat burn","حارق الدهون",6.3]]],["iced","Iced drinks","مشروبات مثلّجة",[["Iced Spanish latte","سبانيش لاتيه مثلّج",7.5],["Iced lemonade with mint","ليموناضة مثلّجة بالنعنع",6.5],["Iced pineapple","أناناس مثلّج",8.25],["Iced cappuccino","كابتشينو مثلّج",7.75],["Iced Hawaiian strawberry","فراولة هاواي مثلّجة",8.25],["Strawberry colada","فراولة كولادا",8.5],["Iced matcha","ماتشا مثلّجة",7.5],["Iced caramel coffee","قهوة كراميل مثلّجة",7.5],["Iced Americano","أميركانو مثلّج",7.5]]],["soft","Soft drinks","مشروبات باردة",[["Pepsi","بيبسي",4.5],["Diet Pepsi","بيبسي دايت",4.5],["7UP","سفن أب",4.5],["Diet 7UP","سفن أب دايت",4.5],["Mirinda","ميرندا",4.5],["Diet Mirinda","ميرندا دايت",4.5],["Water, small","مياه صغيرة",1.25],["Water, large","مياه كبيرة",2.5],["Perrier","بيرييه",7],["Perrier with grenadine","بيرييه مع غرينادين",7.5],["7UP with grenadine","سفن أب مع غرينادين",6],["Jamaica","جامايكا",7],["Tonic water or soda","تونيك أو صودا",4.5],["Red Bull","ريد بول",9.5],["Energy drink, sugar free","مشروب طاقة خالٍ من السكر",7.5],["Ayran","عيران",5.5],["Red Bull with grenadine","ريد بول مع غرينادين",10.5],["Flavoured Lipton iced tea","ليبتون آيس تي منكّه",5.5],["Sparkling water","مياه غازية",4.5],["Sparkling water with grenadine","مياه غازية مع غرينادين",6.5],["Boom Boom","بوم بوم",6.5],["Boom Boom with grenadine","بوم بوم مع غرينادين",7.5],["H2O","إتش تو أو",4.5],["S. Pellegrino","سان بيليغرينو",6]]],["cocktails","Cocktails","كوكتيلات",[["Long Island iced tea","لونغ آيلاند آيس تي",12.4],["Mojito","موهيتو",12.4],["Passion fruit mojito","موهيتو باشن فروت",12.4],["Jamaica","جامايكا",12.4],["Moscow mule","موسكو ميول",12.4],["Bloody Mary","بلودي ماري",12.4],["Gin and tonic","جين تونيك",12.4],["Vodka Red Bull","فودكا ريد بول",14.5],["Vodka orange","فودكا برتقال",12.4],["Irish cream","آيرش كريم",10.8],["Martini","مارتيني",9.6],["Strawberry margarita","مارغريتا فراولة",12.4],["Lemon margarita","مارغريتا ليمون",12.4],["Tequila shot","شوت تيكيلا",4.6],["Cognac shot","شوت كونياك",7.2],["Cognac XO shot","شوت كونياك إكس أو",28.5],["Piña colada","بينا كولادا",12.4]]],["beer","Beer","البيرة",[["Local beer","بيرة محلية",6.5],["Imported beer","بيرة مستوردة",9],["Mexican beer","بيرة مكسيكية",7.4],["Corona","كورونا",10],["Non-alcoholic beer","بيرة خالية من الكحول",5.5]]],["wine","Wine and champagne","نبيذ وشمبانيا",[["Ksara Blanc de Blancs, white","كسارة بلان دو بلان، أبيض",[["g",7],["h",20],["b",35]]],["Ksara Sunset, rosé","كسارة صن ست، روزيه",[["g",7],["h",20],["b",35]]],["Ksara Réserve du Couvent, red","كسارة ريزرف دو كوفان، أحمر",[["g",7],["h",20],["b",35]]],["Kefraya Blanc de Blancs, white","كفريا بلان دو بلان، أبيض",[["g",7],["h",20],["b",35]]],["Kefraya rosé","كفريا روزيه",[["g",7],["h",20],["b",35]]],["Kefraya Bretèche, red","كفريا بروتيش، أحمر",[["g",7],["h",20],["b",35]]],["Champagne Moet Cordon Rouge, bottle","شمبانيا مويت كوردون روج، زجاجة",196.5],["Champagne Dom Pérignon, bottle","شمبانيا دوم بيرينيون، زجاجة",1046.6]]],["arak","Arak","العرق",[["Ksara","كسارة",[["g",6],["q",18],["h",30],["b",52]]],["Kefraya","كفريا",[["g",6],["q",18],["h",30],["b",52]]],["Baladi Extra","بلدي إكسترا",[["g",4.8],["q",14],["h",28],["b",48]]],["Brun","برون",[["g",8],["q",22],["h",35],["b",65]]]]],["spirits","Whisky and vodka","ويسكي وفودكا",[["Red Label","ريد ليبل",[["g",9.6],["h",48.5],["b",91]]],["Black Label","بلاك ليبل",[["g",12.4],["h",65],["b",120]]],["Blue Label","بلو ليبل",1195.7],["White Label","وايت ليبل",[["g",9.6],["h",48.5],["b",91]]],["Chivas Regal","شيفاز ريغال",[["g",14],["h",85],["b",170]]],["Chivas 18 years","شيفاز 18 سنة",[["g",22],["b",300]]],["J&B","جي أند بي",[["g",9.6],["h",48.5],["b",91]]],["Old Parr","أولد بار",[["g",15],["h",84],["b",140]]],["Jack Daniel's","جاك دانيلز",[["g",9.6],["h",48.5],["b",91]]],["Vodka","فودكا",[["h",55],["b",108]]],["Grey Goose vodka","فودكا غراي غوس",[["g",20],["b",190]]]]]]],
+["desserts","Desserts","الحلويات",[["sweets","Cakes and sweets","كيك وحلويات",[["Chocolate cake with ice cream","كيك الشوكولا مع بوظة",11.5,"Chocolate or vanilla ice cream","بوظة شوكولا أو فانيلا"],["Chocolate cake","كيك الشوكولا",9],["Cheesecake","تشيز كيك",8],["Brownie","براوني",8.5],["Brownie with ice cream","براوني مع بوظة",10.5],["Ricotta and honey","ريكوتا وعسل",11],["Qashtaliye","قشطلية",5.5,"Mouhallabiye with ricotta, nuts and syrup","مهلبية مع ريكوتا ومكسّرات وقطر"],["Rice pudding","رز بحليب",6],["Fresh fruit salad","سلطة فواكه طازجة",10.5],["Sara's Delight","سارة ديلايت",12.5,"Fruit salad, vanilla ice cream, whipped cream","سلطة فواكه، بوظة فانيلا، كريما مخفوقة"],["Sweet cheese rolls, 3 pieces","حلاوة الجبن، 3 قطع",9],["San Sebastian cheesecake","سان سيباستيان",9],["Fondant","فوندان",10],["Fondant with ice cream","فوندان مع بوظة",12],["Cotton candy","غزل البنات",10.5],["Knefeh","كنافة",10.5],["Pistachio borsalino","بورسالينو بالفستق",6],["White chocolate","شوكولا بيضاء",14]]],["crepes","Crêpes","الكريب",[["Athena","أثينا",10.5],["Cuba","كوبا",10.5],["Bay","باي",13.5],["Yum Yum","يم يم",12.5,"Chocolate crêpes, vanilla ice cream and nuts","كريب بالشوكولا، بوظة فانيلا ومكسّرات"],["Oreo","أوريو",12]]],["icecream","Ice cream","البوظة",[["Italian ice cream, 1 scoop","بوظة إيطالية، كرة واحدة",3],["Chocolat mou","شوكولا مو",10.5],["Banana split","بنانا سبليت",12]]],["fruit","Fruit","الفواكه",[["Fruit","فواكه",5.75],["Melon or watermelon","شمّام أو بطيخ",7],["Mixed fruit","فواكه مشكّلة",10],["Mixed fruit special","فواكه مشكّلة سبيسيال",14]]]]],
+["nargileh","Nargileh","النرجيلة",[["nargileh","Nargileh","النرجيلة",[["Apple","تفاح",10],["Gum","علكة",10],["Gum and mint","علكة ونعنع",10],["Grape","عنب",10],["Mint","نعنع",10],["Grape and mint","عنب ونعنع",10],["Watermelon and mint","بطيخ ونعنع",10],["Rose","ورد",10],["Melon","شمّام",10],["Zaghloul","زغلول",10],["Salloum","سلوم",10],["Ajami","عجمي",12],["Nakhla","نخلة",10],["Strawberry","فراولة",10],["Lemon and mint","ليمون ونعنع",10],["Blueberry","توت أزرق",10],["Fruit","فواكه",10],["Al Fakher grape","عنب الفاخر",10],["Love","لوف",10],["English","إنغلش",10]]]]]
+];
+const PHOTOS = [["06","Cheeseburger"],["08","Zaatar manakish"],["04","Mixed grill"],["01","Qashtaliye"],["07","Tenderloin coeur de filet"],["11","Seafood combo"],["02","Swiss mushroom burger"],["10","Tuna salad"],["09","Club sandwich"],["12","Mushroom steak"],["03","Fruit cocktail"]];
+const PHOTOS_AR = ["تشيز برغر","منقوشة زعتر","مشاوي مشكّلة","قشطلية","كور دو فيليه","كومبو ثمار البحر","برغر سويسري بالفطر","سلطة تونا","كلوب ساندويش","ستيك بالفطر","كوكتيل فواكه"];
+const AR = {
+  skip:"انتقل إلى القائمة", concept:"تصميم مقترح غير رسمي، لم يُعدّه مقهى بايروك ولا تربطه به أي صلة.",
+  nMenu:"قائمة الطعام", nPhotos:"الصور", nVisit:"الدوام والعنوان", call:"اتصل للحجز",
+  h1:"سفرتك قبالة الصخرة", lead:"فطور ومشاوي وبيتزا وبوظة إيطالية، بإطلالة على صخرة الروشة منذ 1995.",
+  see:"شاهد القائمة", find:"موقعنا", drag:"حرّك لتغيير الساعة",
+  menuH:"قائمة الطعام", menuP:"اختر قسماً أو ابحث عن طبق. الأسعار بالدولار الأميركي.", findL:"ابحث في القائمة",
+  platesH:"من مطبخنا", platesP:"مشاوي وبرغر ومناقيش، وبعدها الحلو.",
+  storyH:"هنا منذ 1995", story1:"فتح بايروك أبوابه عام 1995 مطلاً على صخرة الروشة، وصار وجهة مفضّلة للعائلات بفضل طعامه وإطلالته.",
+  story2:"يقدّم المطبخ أطباقاً عربية تقليدية إلى جانب قائمة عالمية من الستيك والسلطات الطازجة. ويقصده الزبائن أيضاً للطبق اليومي والكيك والبوظة الإيطالية.",
+  visitH:"مفتوح حتى 4&nbsp;فجراً، من&nbsp;الجمعة إلى&nbsp;الأحد", addr:"شارع الجنرال ديغول، الروشة<br>بيروت، لبنان", dir:"الاتجاهات", ig:"إنستغرام", fb:"فيسبوك", hoursH:"ساعات العمل",
+  foot:"هذه الصفحة تصميم مقترح غير رسمي. القائمة مأخوذة من قائمة المقهى على أوميغا، وساعات العمل ومعلومات الاتصال والصور من موقعه الحالي bayrockcafe.com، وهي ملك لمقهى بايروك.",
+  bCall:"اتصال", bMenu:"القائمة", bMap:"الخريطة"
+};
+const ARIA = [[".top nav","Main","التنقل الرئيسي"],[".bar","Quick actions","إجراءات سريعة"],[".hero","Welcome","أهلاً وسهلاً"],["#tabs","Menu parts","أجزاء القائمة"],["#cats","Menu sections","أقسام القائمة"],["#strip","Photos of dishes, scroll sideways","صور الأطباق، مرّر جانبياً"],["#sign","Bay Rock, back to top","بايروك، العودة إلى الأعلى"],[".scene","Illustration of the Pigeon Rocks rising from the sea, seen from a cafe table","رسم لصخرة الروشة في البحر كما تُرى من طاولة في المقهى"]];
+const $ = id => document.getElementById(id);
+const EN = Object.fromEntries([...document.querySelectorAll("[data-i]")].map(e => [e.dataset.i,e.innerHTML]));
+const ask = new URLSearchParams(location.search).get("lang");
+let saved; try { saved = localStorage.getItem("lang"); } catch {}
+let L = [ask,saved].find(x => x === "ar" || x === "en") || "en";
+const ar = () => L === "ar";
+const SIZE = {g:["Glass","كأس"],q:["Quarter bottle","ربع زجاجة"],h:["Half bottle","نصف زجاجة"],b:["Bottle","زجاجة"]};
+const usd = n => `<bdi dir="ltr">$${n.toLocaleString("en-US",{minimumFractionDigits:2})}</bdi>`;
+const fold = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g,"").replace(/[\u0622\u0623\u0625]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a");
+let part = 0, sect = 0;
+const row = ([en,arName,price,d,dAr]) => { const note = ar() ? dAr : d, many = Array.isArray(price);
+  return `<div class="dish"><dt>${ar() ? arName : en}</dt><dd class="p">${many ? "" : usd(price)}</dd>${note ? `<dd class="d">${note}</dd>` : ""}${many ? `<dd class="d sizes">${price.map(([k,v]) => `<span>${SIZE[k][+ar()]} <b>${usd(v)}</b></span>`).join("")}</dd>` : ""}</div>`; };
+function menu(){
+  const n = +ar(), q = fold($("q").value.trim());
+  $("tabs").innerHTML = MENU.map((g,i) => `<button type="button" data-n="${i}" aria-pressed="${!q && i === part}">${g[1+n]}</button>`).join("");
+  $("cats").innerHTML = MENU[part][3].map((c,i) => `<button type="button" data-n="${i}" aria-pressed="${!q && i === sect}">${c[1+n]}</button>`).join("");
+  $("cats").hidden = MENU[part][3].length < 2; $("cats").style.display = $("cats").hidden ? "none" : "";
+  let list = [MENU[part][3][sect]];
+  if (q) list = MENU.flatMap(g => g[3]).map(c => { const whole = fold(c[1]+" "+c[2]).includes(q); return [c[0],c[1],c[2],whole ? c[3] : c[3].filter(x => fold([x[0],x[1],x[3],x[4]].join(" ")).includes(q))]; }).filter(c => c[3].length);
+  $("dishes").innerHTML = list.length ? list.map(c => `<h3>${c[1+n]}</h3><dl>${c[3].map(row).join("")}</dl>`).join("")
+    : `<p class="none">${ar() ? "لم نجد هذا الطبق. جرّب كلمة أقصر، أو اتصل بنا واسأل." : "Nothing on the menu matches that. Try a shorter word, or call and ask."}</p>`;
+}
+function choose(e,fn){
+  const b = e.target.closest("button"); if (!b) return;
+  $("q").value = ""; fn(+b.dataset.n); const box = e.currentTarget, x = box.scrollLeft; menu();
+  box.scrollLeft = x; const on = box.querySelector("[aria-pressed=true]"); on.focus({preventScroll:true}); on.scrollIntoView({block:"nearest",inline:"center",behavior:"auto"});
+  const stick = parseFloat(getComputedStyle($("pick")).top), gap = $("dishes").getBoundingClientRect().top-stick-$("pick").offsetHeight;
+  if (gap < 0) scrollBy({top:gap-8,behavior:"auto"});
+}
+$("tabs").addEventListener("click",e => choose(e,i => { part = i; sect = 0; $("cats").scrollLeft = 0; }));
+$("cats").addEventListener("click",e => choose(e,i => { sect = i; }));
+$("q").addEventListener("input",menu);
+function content(){
+  document.documentElement.lang = L; document.documentElement.dir = ar() ? "rtl" : "ltr";
+  document.title = ar() ? "مقهى بايروك، الروشة (تصميم مقترح)" : "Bay Rock Cafe, Raouche (design concept)";
+  document.querySelectorAll("[data-i]").forEach(e => { e.innerHTML = (ar() ? AR : EN)[e.dataset.i]; });
+  ARIA.forEach(([q,e,a]) => document.querySelector(q).setAttribute("aria-label",ar() ? a : e));
+  document.querySelector(".story img").alt = ar() ? "لافتة بايروك مضاءة تحت سماء المساء" : "The lit Bay Rock sign against a blue evening sky";
+  $("sign").innerHTML = ar() ? 'بايروك <span lang="en" dir="ltr">Bay Rock</span>' : 'Bay Rock <span lang="ar" dir="rtl">بايروك</span>';
+  $("lang").textContent = ar() ? "English" : "عربي"; $("lang").lang = ar() ? "en" : "ar";
+  menu();
+  $("strip").innerHTML = PHOTOS.map(([f,n],i) => { if (ar()) n = PHOTOS_AR[i]; return `<li><img src="https://bayrockcafe.com/img/portfolio/${f}-large.jpg" alt="${n}" loading="lazy"><span>${n}</span></li>`; }).join("");
+}
+
+// ---------- Beirut clock, opening hours, sunset ----------
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], DAYS_AR = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const closes = d => (d === 0 || d >= 5) ? 28 : 26;             // Fri to Sun 4 AM, Mon to Thu 2 AM
+function beirut(now = new Date()){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Beirut",hourCycle:"h23",weekday:"long",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(now).map(x => [x.type,x.value]));
+  const h = +p.hour + p.minute/60, utc = Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+  return {day:DAYS.indexOf(p.weekday), h, offset:Math.round((utc-now)/9e5)/4, doy:Math.floor((Date.UTC(p.year,p.month-1,p.day)-Date.UTC(p.year,0,0))/864e5)};
+}
+function sunset({doy,offset}, lat = 33.89, lon = 35.47){        // NOAA approximation, good to a couple of minutes
+  const r = Math.PI/180, g = 2*Math.PI/365*(doy-1+.25);
+  const eq = 229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  const dec = .006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+  const ha = Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(dec))-Math.tan(lat*r)*Math.tan(dec))/r;
+  return (720-4*(lon-ha)-eq)/60+offset;
+}
+const clock = h => { const m = Math.round(h*60)%1440, H = Math.floor(m/60); return `${H%12||12}:${String(m%60).padStart(2,"0")} ${ar() ? (H<1?"ليلاً":H<5?"فجراً":H<12?"صباحاً":H<16?"بعد الظهر":"مساءً") : H<12?"AM":"PM"}`; };
+const B = beirut(), SS = sunset(B);
+const early = B.h < 7, shift = early ? (B.day+6)%7 : B.day, H = early ? B.h+24 : B.h;
+const open = H < closes(shift);
+function times(){
+  const c = closes(shift)-24;
+  $("status").className = "status"+(open?"":" shut");
+  $("status").lastElementChild.textContent = ar() ? (open ? `مفتوح الآن حتى ${c} فجراً` : "مغلق الآن، نفتح 7 صباحاً") : open ? `Open now until ${c} AM` : "Closed now, opens at 7 AM";
+  $("sunbtn").textContent = (ar() ? "غروب اليوم: " : "Sunset today: ")+clock(SS);
+  $("week").innerHTML = [1,2,3,4,5,6,0].map(d => { const t = d === shift, h = closes(d)-24; return `<tr${t?' class="today"':""}><th scope="row">${ar() ? DAYS_AR[d]+(t?" (اليوم)":"") : DAYS[d]+(t?" (today)":"")}</th><td>${ar() ? `7 صباحاً حتى ${h} فجراً` : `7 AM to ${h} AM`}</td></tr>`; }).join("");
+}
+
+// ---------- light ----------
+const V = ["skyA","skyB","seaA","seaB","rock","shade","scrub"];
+const LIGHT = [
+  [7,      "#2a6f8c #d5e8e2 #4a9aa9 #0f5a73 #d9caa9 #a8926f #6c8436"],
+  [Math.min(12,SS-3), "#166a94 #a9dbe6 #1f93ab #0a5876 #e6d9bb #b39c76 #6f8f35"],
+  [SS-1.4, "#1f6686 #f5d795 #4f97a2 #0f5068 #cfb58a #8c7150 #64772f"],
+  [SS,     "#1d4a68 #ff9a52 #c47a58 #143f57 #80604e #4b3738 #3c4327"],
+  [SS+.7,  "#12324c #cf7459 #5c6273 #0e2c40 #4d4649 #2d2c34 #2b3322"],
+  [SS+1.7, "#071c2b #17455c #164a60 #123a4b #43545a #22323a #26361f"],
+  [28.01,  "#051824 #123a4e #12425a #103444 #3b4b51 #1e2c33 #223019"]
+].map(([t,c]) => [t,c.split(" ").map(x => [1,3,5].map(i => parseInt(x.slice(i,i+2),16)))]);
+const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x)), root = document.documentElement.style;
+function mix(t){ let i = 0; while(i < LIGHT.length-2 && t > LIGHT[i+1][0]) i++; const [a,A] = LIGHT[i],[b,C] = LIGHT[i+1], k = clamp((t-a)/(b-a)); return A.map((c,j) => `rgb(${c.map((v,n) => Math.round(v+(C[j][n]-v)*k))})`); }
+function mood(t){ const d = t-SS; return d < -4.5 && t < 11 ? "Morning" : d < -1.5 ? "Daylight" : d < -.25 ? "Golden hour" : d < .25 ? "Sunset" : d < 1.2 ? "Dusk" : "Night"; }
+const MOOD_AR = {Morning:"صباح",Daylight:"نهار","Golden hour":"قبيل الغروب",Sunset:"غروب",Dusk:"غسق",Night:"ليل"};
+function paint(t){
+  mix(t).forEach((c,i) => root.setProperty("--"+V[i],c));
+  const left = SS-t, small = innerWidth < 760, x = 868-(small?150:88)*left, y = 500-(small?62:108)*left;          // it goes down between the two rocks
+  $("sun").setAttribute("transform",`translate(${x} ${y})`); $("sun").style.opacity = left < -.6 ? 0 : 1;
+  $("glint").setAttribute("transform",`translate(${x} 0)`); $("glint").style.opacity = clamp(1-Math.abs(left)/1.6)*.9;
+  const n = clamp((t-SS-.8)/.9); $("stars").style.opacity = n*.9; $("moon").style.opacity = n;
+  $("boat").setAttribute("transform",`translate(${(ar() && !small ? 1130 : 300)+(t-7)*11} 622)`);
+  const s = ar() ? `${clock(t)}، ${MOOD_AR[mood(t)]}` : `${clock(t)}, ${mood(t).toLowerCase()}`; $("read").textContent = s; $("hour").setAttribute("aria-valuetext",s);
+}
+const pct = t => ((t-7)/21*100).toFixed(1)+"%";
+root.setProperty("--track",`linear-gradient(90deg,#8ecbd6 0,#4fb0c6 ${pct(Math.min(12,SS-3))},#f5d795 ${pct(SS-1.2)},#ff9a52 ${pct(SS)},#b0604f ${pct(SS+.7)},#2b6178 ${pct(SS+1.8)},#1d4a5e 100%)`);
+let raf;
+function glide(from,to,ms){
+  cancelAnimationFrame(raf);
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches || document.hidden){ $("hour").value = to; paint(to); return; }
+  const s = performance.now();
+  (function f(n){ const k = clamp((n-s)/ms), t = from+(to-from)*(1-Math.pow(1-k,4)); $("hour").value = t; paint(t); if (k < 1) raf = requestAnimationFrame(f); })(s);
+}
+$("hour").addEventListener("input",e => { cancelAnimationFrame(raf); paint(+e.target.value); });
+$("sunbtn").addEventListener("click",() => glide(+$("hour").value,SS,1400));
+$("lang").addEventListener("click",() => {
+  L = ar() ? "en" : "ar"; try { localStorage.setItem("lang",L); history.replaceState(null,"","?lang="+L+location.hash); } catch {}
+  content(); times(); paint(+$("hour").value);
+});
+content(); times();
+const start = clamp(H,7,28); paint(start); glide(7,start,2200);
+</script>
+</body>
+</html>
