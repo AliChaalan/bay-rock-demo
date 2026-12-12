@@ -315,8 +315,7 @@ const ARIA = [[".top nav","Main","التنقل الرئيسي"],[".bar","Quick a
 const $ = id => document.getElementById(id);
 const EN = Object.fromEntries([...document.querySelectorAll("[data-i]")].map(e => [e.dataset.i,e.innerHTML]));
 const ask = new URLSearchParams(location.search).get("lang");
-let saved; try { saved = localStorage.getItem("lang"); } catch {}
-let L = [ask,saved].find(x => x === "ar" || x === "en") || "en";
+let L = ask === "ar" ? "ar" : "en";
 const ar = () => L === "ar";
 const SIZE = {g:["Glass","كأس"],q:["Quarter bottle","ربع زجاجة"],h:["Half bottle","نصف زجاجة"],b:["Bottle","زجاجة"]};
 const usd = n => `<bdi dir="ltr">$${n.toLocaleString("en-US",{minimumFractionDigits:2})}</bdi>`;
@@ -419,7 +418,7 @@ function glide(from,to,ms){
 $("hour").addEventListener("input",e => { cancelAnimationFrame(raf); paint(+e.target.value); });
 $("sunbtn").addEventListener("click",() => glide(+$("hour").value,SS,1400));
 $("lang").addEventListener("click",() => {
-  L = ar() ? "en" : "ar"; try { localStorage.setItem("lang",L); history.replaceState(null,"","?lang="+L+location.hash); } catch {}
+  L = ar() ? "en" : "ar"; try { history.replaceState(null,"","?lang="+L+location.hash); } catch {}
   content(); times(); paint(+$("hour").value);
 });
 content(); times();
