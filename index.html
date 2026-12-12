@@ -65,7 +65,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.02;text-wrap:balance;letter-sp
 .dial{display:grid;gap:.1rem}
 .dial .read{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;font-variant-numeric:tabular-nums}
 .dial label{color:#c9dde3}
-.sun-btn{font:600 .95rem var(--body);color:var(--lime);background:none;border:0;padding:.65rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-align:start;font-variant-numeric:tabular-nums}
+.times{display:flex;justify-content:space-between;gap:0 1.75rem}
+.sun-btn{white-space:nowrap;font:600 .95rem var(--body);color:var(--lime);background:none;border:0;padding:.65rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-align:start;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.75rem;background:none;cursor:grab}
 input[type=range]:active{cursor:grabbing}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track,#3d8fa0)}
@@ -81,6 +82,7 @@ h2{font-size:clamp(2.4rem,7.5vw,4.5rem);font-weight:800}
 .find{display:grid;gap:.35rem}
 .find label{font-weight:600}
 .find input{font:500 1.0625rem var(--body);color:var(--ink);background:#f7fbfb;border:1.5px solid #5f7f8a;border-radius:var(--r);min-height:3rem;padding:.5rem .9rem;width:100%;caret-color:var(--deep)}
+.find input::placeholder{color:var(--ink-2);opacity:1}
 .tabs{display:flex;gap:.25rem 1.6rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #9dbcc4}
 .tabs button{font:italic 700 1.5rem/1.1 var(--display);color:var(--ink-2);background:none;border:0;border-bottom:4px solid transparent;padding:.7rem 0 .55rem;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--ink)}
@@ -146,6 +148,7 @@ footer p{max-width:44rem}
   .story{grid-template-columns:1fr 1fr}
   .visit{grid-template-columns:1.25fr 1fr;align-items:start}
   .hours-bar{grid-template-columns:auto 1fr auto}
+  @media (max-width:1079px){.times{flex-direction:column}.sun-btn{padding:.4rem 0}}
   .hero{min-height:calc(100svh - 6.2rem)}.hours-bar{padding-block:1rem 1.25rem}.say p{margin-top:1.6rem}
   .view{--hz:67%;min-height:34rem}
   .scene{height:88%;left:auto;right:0;transform:translateX(4%)}
@@ -233,7 +236,7 @@ html[lang=ar] .lang{font-family:"Hanken Grotesk",sans-serif}
       <div class="read"><label for="hour" data-i="drag">Drag to change the hour</label><output id="read" for="hour">Sunset</output></div>
       <input id="hour" dir="ltr" type="range" min="7" max="28" step="0.05" value="16.5">
     </div>
-    <button class="sun-btn" id="sunbtn" type="button">See it at sunset</button>
+    <div class="times"><button class="sun-btn" id="nowbtn" type="button" data-i="now">Back to now</button><button class="sun-btn" id="sunbtn" type="button">See it at sunset</button></div>
   </div>
 </section>
 
@@ -302,7 +305,7 @@ const AR = {
   skip:"انتقل إلى القائمة", concept:"تصميم مقترح غير رسمي، لم يُعدّه مقهى بايروك ولا تربطه به أي صلة.",
   nMenu:"قائمة الطعام", nPhotos:"الصور", nVisit:"الدوام والعنوان", call:"اتصل للحجز",
   h1:"سفرتك قبالة الصخرة", lead:"فطور ومشاوي وبيتزا وبوظة إيطالية، بإطلالة على صخرة الروشة منذ 1995.",
-  see:"شاهد القائمة", find:"موقعنا", drag:"حرّك لتغيير الساعة",
+  see:"شاهد القائمة", find:"موقعنا", drag:"حرّك لتغيير الساعة", now:"العودة إلى الآن",
   menuH:"قائمة الطعام", menuP:"اختر قسماً أو ابحث عن طبق. الأسعار بالدولار الأميركي.", findL:"ابحث في القائمة",
   platesH:"من مطبخنا", platesP:"مشاوي وبرغر ومناقيش، وبعدها الحلو.",
   storyH:"هنا منذ 1995", story1:"فتح بايروك أبوابه عام 1995 مطلاً على صخرة الروشة، وصار وجهة مفضّلة للعائلات بفضل طعامه وإطلالته.",
@@ -319,19 +322,47 @@ let L = ask === "ar" ? "ar" : "en";
 const ar = () => L === "ar";
 const SIZE = {g:["Glass","كأس"],q:["Quarter bottle","ربع زجاجة"],h:["Half bottle","نصف زجاجة"],b:["Bottle","زجاجة"]};
 const usd = n => `<bdi dir="ltr">$${n.toLocaleString("en-US",{minimumFractionDigits:2})}</bdi>`;
-const fold = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g,"").replace(/[\u0622\u0623\u0625]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a");
+const fold = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g,"").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a");
 let part = 0, sect = 0;
+// Search: every word typed must be found in the section name, dish name or description, in either language.
+// SAY adds the Latin spellings people type for Arabic words, matched on the Arabic name.
+const SAY = [["جبن","jebne jebneh jibne jibneh jebna cheese"],["لبنه","labne labneh labaneh"],["لبن( |$)","laban yogurt"],["زعتر","zaatar zatar thyme"],["الصاج","sag manoushe manouche manakish mankoushe man2oushe منقوشه مناقيش"],["دجاج","djej djeij jej dajaj chicken"],["فروج","farrouj djej chicken"],["لحم","lahme lahmeh lahm meat"],["شقف","lahme chouaf"],["بيض( |$)","bayd beid beyd egg"],["بطاطا","batata potato fries"],["سمك","samak fish"],["قريدس","kraydes kreides shrimp prawns"],["سلطه","salata salad"],["حمص","hummus hommus hoummous homos 7ommos"],["فول( |$)","foul fool ful"],["فته","fatteh fatte"],["كبه","kebbe kebbeh kibbeh kibbe kebba"],["تبوله","tabbouleh tabouli"],["فتوش","fattouch"],["ورق عنب","warak enab wara2 3enab vine"],["باذنجان","batenjen batinjan aubergine"],["متبل","mtabbal"],["سجق","sujuk sojok soujok"],["نقانق","makanek naanek na2ane2"],["كفته","kafta kefta kofta"],["طاووق","tawouk tawook taouk shish"],["شاورما","shawarma chawarma"],["مشاوي","mashewe mashawi meshwe barbecue"],["مازه","mezze meze maza"],["كنافه","knefe knafeh kunafa"],["بوظه","bouza booza gelato"],["حلويات","helou 7elo dessert"],["عصائر","3asir aseer juice"],["تفاح","teffeh tuffah"],["ليمون","lemon laymoun"],["فراوله","frez fraise"],["بطيخ","battikh batikh"],["نعنع","naanaa na3na3 mint"],["النرجيله","argileh arguile narguile shisha sheesha hookah"],["العرق","arak araq"],["نبيذ","nbid"],["بيره","bira"],["مياه","mayy may water"],["قهوه","ahwe ahweh 2ahwe kahwe"],["شاي","shay chai"],["حليب","halib haleeb"],["رز( |$)","rez riz roz"],["ثوم","toum garlic"],["صفيحه","sfiha sfeeha"],["فطاير","fatayer"],["سبانخ","sbenekh"],["حبش","habash"],["عدس","adas 3adas"],["شوربه","shorba chorba"],["الفطور","ftour terwika terwi2a"],["زيتون","zaytoun"],["خضار","khodra"],["خبز","khebez khobz"],["عسل","3asal"],["سوده","sawda"],["عصافير","3asafir"],["ستيك","steak"],["ويسكي","whiskey whisky"],["مشروبات بارده","cola"]].map(([k,v]) => [new RegExp("(^| )(و|بال|لل|ب|ال)?"+fold(k)),v]);
+const norm = w => /^\d+$/.test(w) ? w : w.replace(/7/g,"h").replace(/3/g,"a").replace(/2/g,"").replace(/[cq]/g,"k").replace(/y/g,"i").replace(/(.)\1+/g,"$1");
+const split = x => fold(x).split(/[^a-z0-9\u0621-\u064a]+/).filter(Boolean);
+const SKIP = new Set(["and","with","or","of","the","w","bi","ma3","و","مع","او"]);
+const INDEX = new Map(MENU.flatMap(g => g[3]).flatMap(c => c[3].map(x => {
+  const arWords = split(c[2]+" "+x[1]).join(" ");
+  return [x,[...new Set(split([c[1],c[2],x[0],x[1],x[3],x[4],...SAY.filter(([k]) => k.test(arWords)).map(y => y[1])].join(" ")).map(norm))]];
+})));
+// a typed word is found at the start of a word, or anywhere in it once it is long enough ("tea" should not find steak)
+const has = (words,t) => words.some(w => w.startsWith(t) || ((t.length > 3 || (t.length > 2 && /[\u0621-\u064a]/.test(t))) && w.includes(t)));
+// fewest typos between t and the start of w
+function typos(t,w){
+  let a = [], b = Array.from({length:w.length+1},(_,j) => j);
+  for (let i = 1; i <= t.length; i++){ const c = [i];
+    for (let j = 1; j <= w.length; j++){ c[j] = Math.min(b[j]+1,c[j-1]+1,b[j-1]+(t[i-1] !== w[j-1])); if (i > 1 && j > 1 && t[i-1] === w[j-2] && t[i-2] === w[j-1]) c[j] = Math.min(c[j],a[j-2]+1); }
+    a = b; b = c; }
+  return Math.min(...b);
+}
+const near = (words,t) => has(words,t) || (t.length > 3 && !/^\d+$/.test(t) && words.some(w => w[0] === t[0] && w.length >= t.length-1 && typos(t,w) <= (t.length > 6 ? 2 : 1)));
+function search(text){
+  const all = split(text), kept = all.filter(w => !SKIP.has(w)), words = (kept.length ? kept : all).map(w => norm(w).length < 2 && w.length > 2 ? w : norm(w)).filter(Boolean), joined = norm(all.join(""));
+  if (!words.length) return [];
+  const pick = ok => MENU.flatMap(g => g[3]).map(c => [c[0],c[1],c[2],c[3].filter(x => ok(INDEX.get(x)))]).filter(c => c[3].length);
+  const exact = pick(d => words.every(t => has(d,t)) || (words.length > 1 && joined.length > 2 && d.some(w => w.startsWith(joined))));
+  return exact.length ? exact : pick(d => words.every(t => near(d,t)));
+}
 const row = ([en,arName,price,d,dAr]) => { const note = ar() ? dAr : d, many = Array.isArray(price);
   return `<div class="dish"><dt>${ar() ? arName : en}</dt><dd class="p">${many ? "" : usd(price)}</dd>${note ? `<dd class="d">${note}</dd>` : ""}${many ? `<dd class="d sizes">${price.map(([k,v]) => `<span>${SIZE[k][+ar()]} <b>${usd(v)}</b></span>`).join("")}</dd>` : ""}</div>`; };
 function menu(){
-  const n = +ar(), q = fold($("q").value.trim());
+  const n = +ar(), q = $("q").value.trim(); $("q").placeholder = n ? "مثلاً: صاج جبنة" : "Try saj jebne or pizza pepperoni";
   $("tabs").innerHTML = MENU.map((g,i) => `<button type="button" data-n="${i}" aria-pressed="${!q && i === part}">${g[1+n]}</button>`).join("");
   $("cats").innerHTML = MENU[part][3].map((c,i) => `<button type="button" data-n="${i}" aria-pressed="${!q && i === sect}">${c[1+n]}</button>`).join("");
   $("cats").hidden = MENU[part][3].length < 2; $("cats").style.display = $("cats").hidden ? "none" : "";
   let list = [MENU[part][3][sect]];
-  if (q) list = MENU.flatMap(g => g[3]).map(c => { const whole = fold(c[1]+" "+c[2]).includes(q); return [c[0],c[1],c[2],whole ? c[3] : c[3].filter(x => fold([x[0],x[1],x[3],x[4]].join(" ")).includes(q))]; }).filter(c => c[3].length);
+  if (q) list = search(q);
   $("dishes").innerHTML = list.length ? list.map(c => `<h3>${c[1+n]}</h3><dl>${c[3].map(row).join("")}</dl>`).join("")
-    : `<p class="none">${ar() ? "لم نجد هذا الطبق. جرّب كلمة أقصر، أو اتصل بنا واسأل." : "Nothing on the menu matches that. Try a shorter word, or call and ask."}</p>`;
+    : `<p class="none">${ar() ? "لم نجد هذا الطبق. جرّب كلمة واحدة فقط، أو اتصل بنا واسأل." : "Nothing on the menu matches that. Try just one word, or call and ask."}</p>`;
 }
 function choose(e,fn){
   const b = e.target.closest("button"); if (!b) return;
@@ -417,6 +448,7 @@ function glide(from,to,ms){
 }
 $("hour").addEventListener("input",e => { cancelAnimationFrame(raf); paint(+e.target.value); });
 $("sunbtn").addEventListener("click",() => glide(+$("hour").value,SS,1400));
+$("nowbtn").addEventListener("click",() => { const {h} = beirut(); glide(+$("hour").value,clamp(h < 7 ? h+24 : h,7,28),1400); });
 $("lang").addEventListener("click",() => {
   L = ar() ? "en" : "ar"; try { history.replaceState(null,"","?lang="+L+location.hash); } catch {}
   content(); times(); paint(+$("hour").value);
